@@ -173,7 +173,7 @@ and the Gungraun development dependency tree require 1.90). CI tests behavior an
 documentation there and runs all checks/bench targets on stable. `Cargo.lock`
 is kept for reproducible development and CI.
 
-The private engine is derived from `schema_analysis` 0.7.0; `jsonschema` 0.49.9
+The private engine is derived from `schema_analysis` 0.7.0; `jsonschema` 0.65.0
 remains pinned. Updates require numeric, reference, evidence, generated-schema
 and differential regressions plus benchmark review. Upstream implementation types
 are private; `serde_json::Value` is the intentional integration boundary.

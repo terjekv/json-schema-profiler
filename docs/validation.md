@@ -1,7 +1,7 @@
 # Validation support
 
-The evaluator pins `jsonschema` 0.49.9 with `arbitrary-precision` enabled and
-default features disabled. It forces Draft 2020-12 and compiles schema syntax
+The evaluator pins `jsonschema` 0.65.0 with `arbitrary-precision` and `idna` enabled.
+Default features are disabled. It forces Draft 2020-12 and compiles schema syntax
 before evaluation. This is a documented subset, not a full-dialect conformance
 claim. Positive/negative wrapper tests cover the rows below; the complete
 upstream conformance suite was not independently rerun.
@@ -142,7 +142,7 @@ and their `Debug`/`Display` output excludes that payload. Explicitly following
 `std::error::Error::source` exposes it when `E` implements `Error + 'static`.
 Pointers and IDs can contain sensitive names. Read the
 [resource audit](resources.md) for retained-output and temporary-memory boundaries
-and the [upstream API documentation](https://docs.rs/jsonschema/0.49.9/jsonschema/)
+and the [upstream API documentation](https://docs.rs/jsonschema/0.65.0/jsonschema/)
 for the underlying validator.
 
 ### Owned replay

@@ -1,6 +1,6 @@
 # Locked dependency license inventory
 
-Reconciled 2026-10-25 against `cargo metadata --locked`. This includes transitive
+Reconciled 2026-12-08 against `cargo metadata --locked`. This includes transitive
 and development dependencies and target-specific lockfile entries; it is a
 metadata inventory, not a bundled collection of license texts. Entries declaring
 alternative licenses allow a permissive MIT/Apache option; the inventory does
@@ -53,11 +53,11 @@ code is omitted. See [source provenance](../licenses/schema_analysis/README.md).
 | `either-or-both` | 0.3.1 | Apache-2.0 OR MIT |
 | `email_address` | 0.2.9 | MIT |
 | `equivalent` | 1.0.2 | Apache-2.0 OR MIT |
-| `fancy-regex` | 0.19.2 | MIT |
+| `fancy-regex` | 0.20.2 | MIT |
 | `find-msvc-tools` | 0.1.13 | MIT OR Apache-2.0 |
 | `fluent-uri` | 0.4.1 | MIT |
 | `foldhash` | 0.2.0 | Zlib |
-| `fraction` | 0.15.4 | MIT OR Apache-2.0 |
+| `fraction` | 0.17.0 | MIT OR Apache-2.0 |
 | `futures-core` | 0.3.34 | MIT OR Apache-2.0 |
 | `futures-macro` | 0.3.34 | MIT OR Apache-2.0 |
 | `futures-task` | 0.3.34 | MIT OR Apache-2.0 |
@@ -84,12 +84,12 @@ code is omitted. See [source provenance](../licenses/schema_analysis/README.md).
 | `itertools` | 0.13.0 | MIT OR Apache-2.0 |
 | `itoa` | 1.0.18 | MIT OR Apache-2.0 |
 | `js-sys` | 0.3.105 | MIT OR Apache-2.0 |
-| `jsonschema` | 0.49.9 | MIT |
-| `jsonschema-macros` | 0.49.9 | MIT |
-| `jsonschema-macros-core` | 0.49.9 | MIT |
-| `jsonschema-regex` | 0.49.9 | MIT |
-| `jsonschema-value` | 0.49.9 | MIT |
-| `lazy_static` | 1.5.0 | MIT OR Apache-2.0 |
+| `jsonschema` | 0.65.0 | MIT |
+| `jsonschema-graph` | 0.65.0 | MIT |
+| `jsonschema-macros` | 0.65.0 | MIT |
+| `jsonschema-macros-core` | 0.65.0 | MIT |
+| `jsonschema-regex` | 0.65.0 | MIT |
+| `jsonschema-value` | 0.65.0 | MIT |
 | `libc` | 0.2.189 | MIT OR Apache-2.0 |
 | `litemap` | 0.8.3 | Unicode-3.0 |
 | `lock_api` | 0.4.14 | MIT OR Apache-2.0 |
@@ -97,7 +97,6 @@ code is omitted. See [source provenance](../licenses/schema_analysis/README.md).
 | `micromap` | 0.3.0 | MIT |
 | `num` | 0.4.3 | MIT OR Apache-2.0 |
 | `num-bigint` | 0.4.8 | MIT OR Apache-2.0 |
-| `num-cmp` | 0.1.0 | MIT/Apache-2.0 |
 | `num-complex` | 0.4.6 | MIT OR Apache-2.0 |
 | `num-integer` | 0.1.47 | MIT OR Apache-2.0 |
 | `num-iter` | 0.1.46 | MIT OR Apache-2.0 |
@@ -132,10 +131,10 @@ code is omitted. See [source provenance](../licenses/schema_analysis/README.md).
 | `redox_syscall` | 0.5.18 | MIT |
 | `ref-cast` | 1.0.27 | MIT OR Apache-2.0 |
 | `ref-cast-impl` | 1.0.27 | MIT OR Apache-2.0 |
-| `referencing` | 0.49.9 | MIT |
-| `regex` | 1.13.1 | MIT OR Apache-2.0 |
-| `regex-automata` | 0.4.18 | MIT OR Apache-2.0 |
-| `regex-syntax` | 0.8.11 | MIT OR Apache-2.0 |
+| `referencing` | 0.65.0 | MIT |
+| `regex` | 1.13.2 | MIT OR Apache-2.0 |
+| `regex-automata` | 0.4.19 | MIT OR Apache-2.0 |
+| `regex-syntax` | 0.8.12 | MIT OR Apache-2.0 |
 | `relative-path` | 1.9.3 | MIT OR Apache-2.0 |
 | `rstest` | 0.26.1 | MIT OR Apache-2.0 |
 | `rstest_macros` | 0.26.1 | MIT OR Apache-2.0 |
@@ -148,7 +147,7 @@ code is omitted. See [source provenance](../licenses/schema_analysis/README.md).
 | `serde` | 1.0.229 | MIT OR Apache-2.0 |
 | `serde_core` | 1.0.229 | MIT OR Apache-2.0 |
 | `serde_derive` | 1.0.229 | MIT OR Apache-2.0 |
-| `serde_json` | 1.0.151 | MIT OR Apache-2.0 |
+| `serde_json` | 1.0.157 | MIT OR Apache-2.0 |
 | `shlex` | 2.0.1 | MIT OR Apache-2.0 |
 | `slab` | 0.4.12 | MIT |
 | `smallvec` | 1.16.1 | MIT OR Apache-2.0 |

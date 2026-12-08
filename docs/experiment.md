@@ -36,7 +36,7 @@ Keep the engine private so that decision can change without a consumer rewrite.
 | Input selection and limits | Adapter skips unselected values and admits paths before upstream growth |
 | Queries and deterministic reports | Crate-owned path/type/count API and sorted profiles |
 | Strictness and compromise explanations | Crate-owned policies, findings, and schema renderer |
-| Candidate/supplied-schema replay validation | Internal `jsonschema` 0.49.9 adapter with explicit support and resource policies |
+| Candidate/supplied-schema replay validation | Internal `jsonschema` 0.65.0 adapter with explicit support and resource policies |
 | Document-level evidence | Admission index tracks per-document visitation and bounded witness labels |
 
 The context records object key frequencies because upstream field status stores
