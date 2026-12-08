@@ -41,7 +41,8 @@ and exponent magnitude 4,096 to prevent unbounded decimal expansion. Profiling
 only classifies numbers without expanding exponents, so it can profile numbers
 that replay rejects as exceeding its resource policy.
 
-One upstream error may internally own a large instance or nested branch errors
+When collecting diagnostics the validator may allocate all errors for one document.
+An upstream error may own a large instance or nested branch errors
 before conversion into a small diagnostic. The diagnostic budget bounds wrapper
 output, not upstream intermediate allocations. Combinators, uniqueness checks
 and large numbers may still require substantial work within admitted sizes.

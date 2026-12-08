@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.0.2] - 2026-12-08
+
+### Fixed
+
+- Schema validation now builds with `serde_json` 1.0.157. Arbitrary-precision
+  numeric bounds and incomplete replay reporting remain supported.
+
 ### Added
 
 - GitHub OIDC trusted publishing to crates.io for GitHub releases, with package

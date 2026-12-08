@@ -1,4 +1,9 @@
-use std::{convert::Infallible, error::Error, fmt};
+use std::{
+    convert::Infallible,
+    error::Error,
+    fmt,
+    panic::{AssertUnwindSafe, catch_unwind},
+};
 
 use jsonschema::{PatternOptions, Retrieve, Uri, Validator, error::ValidationErrorKind};
 use serde::Serialize;
@@ -256,24 +261,30 @@ impl CompiledSchema {
             let collect = options.per_document > 0
                 && report.diagnostics.len() < options.diagnostics
                 && diagnostic_bytes < options.report_bytes - 512;
-            let mut errors = collect.then(|| self.validator.iter_errors(document.value));
-            // Preserve engine failures while avoiding error-collection work once
-            // only a document's validity is needed.
-            let first = match &mut errors {
-                Some(errors) => errors.next(),
-                None => self.validator.validate(document.value).err(),
+            // The validator can unwind during a regex match. Keep the current
+            // record uncounted if the engine cannot decide its validity.
+            let outcome = catch_unwind(AssertUnwindSafe(|| {
+                let mut errors = collect.then(|| self.validator.iter_errors(document.value));
+                let first = match &mut errors {
+                    Some(errors) => errors.next(),
+                    None => self.validator.validate(document.value).err(),
+                };
+                (first, errors)
+            }));
+            let (first, errors) = match outcome {
+                Ok((None, _)) => {
+                    report.processed += 1;
+                    report.valid += 1;
+                    continue;
+                }
+                Ok((Some(first), errors)) if !engine_failure(first.kind()) => (first, errors),
+                _ => {
+                    report.status = EvaluationStatus::Incomplete(EvaluationStop::EngineFailure {
+                        document_index: index as u64,
+                    });
+                    break;
+                }
             };
-            let Some(first) = first else {
-                report.processed += 1;
-                report.valid += 1;
-                continue;
-            };
-            if engine_failure(first.kind()) {
-                report.status = EvaluationStatus::Incomplete(EvaluationStop::EngineFailure {
-                    document_index: index as u64,
-                });
-                break;
-            }
             report.processed += 1;
             report.invalid += 1;
             if !collect {
@@ -743,7 +754,6 @@ impl VerifiedCorpus {
 fn engine_failure(kind: &ValidationErrorKind) -> bool {
     match kind {
         ValidationErrorKind::BacktrackLimitExceeded { .. }
-        | ValidationErrorKind::RegexEngineFailure { .. }
         | ValidationErrorKind::Referencing(_) => true,
         ValidationErrorKind::AnyOf { context }
         | ValidationErrorKind::OneOfMultipleValid { context }
@@ -753,5 +763,47 @@ fn engine_failure(kind: &ValidationErrorKind) -> bool {
             .any(|error| engine_failure(error.kind())),
         ValidationErrorKind::PropertyNames { error } => engine_failure(error.kind()),
         _ => false,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rstest::rstest;
+    use serde_json::json;
+
+    #[rstest]
+    #[case(0)]
+    #[case(8)]
+    fn validator_unwind_leaves_the_current_document_unverified(#[case] diagnostics: usize) {
+        let schema = json!({"format": "test-format"});
+        let validator = jsonschema::draft202012::options()
+            .should_validate_formats(true)
+            .with_format("test-format", |value: &str| {
+                assert_eq!(value, "ok", "simulated validator failure");
+                true
+            })
+            .build(&schema)
+            .unwrap();
+        let compiled = CompiledSchema {
+            schema,
+            validator,
+            formats: FormatPolicy::Assert,
+        };
+        let input = [json!("ok"), json!("stop"), json!("ok")];
+        let report = compiled
+            .verify(
+                input.iter().map(Document::new),
+                EvaluationOptions::default().with_diagnostic_limits(diagnostics, diagnostics),
+            )
+            .expect_err("an engine failure cannot certify a replay");
+        assert_eq!(
+            report.status(),
+            &EvaluationStatus::Incomplete(EvaluationStop::EngineFailure { document_index: 1 })
+        );
+        assert_eq!(
+            (report.processed(), report.valid(), report.invalid()),
+            (1, 1, 0)
+        );
     }
 }
